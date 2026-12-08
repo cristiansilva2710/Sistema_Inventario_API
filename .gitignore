@@ -1,0 +1,10 @@
+*.class
+*.jar
+*.war
+/build/
+/target/
+/.gradle/
+/.idea/
+.DS_Store
+local.properties
+.env
