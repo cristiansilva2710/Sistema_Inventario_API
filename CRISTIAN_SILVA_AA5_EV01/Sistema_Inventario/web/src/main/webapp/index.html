@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventario web</title></head>
+<body>
+<h1>Gestión de inventario</h1>
+<form id="form">
+  <input type="hidden" id="id">
+  <label>Nombre <input id="nombre" required maxlength="120"></label>
+  <label>Cantidad <input id="cantidad" type="number" min="0" required></label>
+  <label>Precio <input id="precio" type="number" min="0" step="0.01" required></label>
+  <button>Guardar</button><button type="button" onclick="limpiar()">Nuevo</button>
+</form>
+<p id="mensaje" role="status"></p>
+<table border="1"><thead><tr><th>ID</th><th>Nombre</th><th>Cantidad</th><th>Precio</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table>
+<script>
+const api = 'api/productos';
+async function cargar() {
+ const r = await fetch(api); const datos = await r.json();
+ document.querySelector('#filas').innerHTML = '';
+ datos.forEach(p => {
+  const tr = document.createElement('tr');
+  [p.id,p.nombre,p.cantidad,p.precio].forEach(v => { const td=document.createElement('td'); td.textContent=v; tr.appendChild(td); });
+  const td=document.createElement('td');
+  const editar=document.createElement('button'); editar.textContent='Editar'; editar.onclick=()=>seleccionar(p);
+  const borrar=document.createElement('button'); borrar.textContent='Eliminar'; borrar.onclick=()=>eliminar(p.id);
+  td.append(editar,borrar); tr.appendChild(td); document.querySelector('#filas').appendChild(tr);
+ });
+}
+function seleccionar(p){ id.value=p.id; nombre.value=p.nombre; cantidad.value=p.cantidad; precio.value=p.precio; }
+function limpiar(){ document.querySelector('#form').reset(); id.value=''; }
+async function eliminar(valor){ if(!confirm('¿Eliminar el producto?')) return; const r=await fetch(api+'?id='+valor,{method:'DELETE'}); mensaje.textContent=r.ok?'Producto eliminado':'No fue posible eliminar'; cargar(); }
+document.querySelector('#form').addEventListener('submit',async e=>{
+ e.preventDefault(); const editando=Boolean(id.value);
+ const datos=new URLSearchParams({nombre:nombre.value,cantidad:cantidad.value,precio:precio.value});
+ if(editando) datos.append('id',id.value);
+ const r=await fetch(api,{method:editando?'PUT':'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:datos});
+ mensaje.textContent=r.ok?'Datos guardados':'Error al guardar'; if(r.ok) limpiar(); cargar();
+});
+cargar();
+</script></body></html>
