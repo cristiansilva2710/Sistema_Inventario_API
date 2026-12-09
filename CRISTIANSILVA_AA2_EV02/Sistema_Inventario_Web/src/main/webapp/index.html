@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario - Módulo Web Servlets</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f6f9; color: #333; }
+        .contenedor { max-width: 650px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1, h2 { color: #1e3a8a; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { margin-top: 18px; padding: 10px 16px; background-color: #1e3a8a; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        button:hover { background-color: #1d4ed8; }
+        .btn-secundario { background-color: #0f766e; }
+        hr { margin: 28px 0; border: 0; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Sistema de Gestión de Inventario</h1>
+        <p><strong>Evidencia:</strong> GA7-220501096-AA2-EV02 | <strong>Aprendiz:</strong> Cristian Silva</p>
+
+        <h2>Registrar Nuevo Producto (Método POST)</h2>
+        <form action="ProductoServlet" method="POST">
+            <label for="codigo">Código del Producto:</label>
+            <input type="text" id="codigo" name="codigo" placeholder="Ej: INV-003" required>
+
+            <label for="nombre">Nombre del Producto:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Mouse Inalámbrico" required>
+
+            <label for="categoria">Categoría:</label>
+            <select id="categoria" name="categoria" required>
+                <option value="Periféricos">Periféricos</option>
+                <option value="Pantallas">Pantallas</option>
+                <option value="Almacenamiento">Almacenamiento</option>
+                <option value="Redes">Redes</option>
+            </select>
+
+            <label for="cantidad">Cantidad en Stock:</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" required>
+
+            <label for="precio">Precio Unitario (COP):</label>
+            <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+
+            <button type="submit">Guardar Producto (POST)</button>
+        </form>
+
+        <hr>
+
+        <h2>Consultar Inventario (Método GET)</h2>
+        <form action="ProductoServlet" method="GET">
+            <label for="filtro">Buscar por nombre o código (dejar vacío para ver todos):</label>
+            <input type="text" id="filtro" name="filtro" placeholder="Ej: Teclado o INV-001">
+            <button type="submit" class="btn-secundario">Consultar Productos (GET)</button>
+        </form>
+    </div>
+</body>
+</html>

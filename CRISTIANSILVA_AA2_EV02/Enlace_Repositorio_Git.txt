@@ -1,0 +1,3 @@
+Aprendiz: Cristian Duvan Silva Montenegro
+Evidencia: GA7-220501096-AA2-EV02 - Módulos de software codificados y probados (Web con Servlets y JSP)
+Repositorio GitHub: https://github.com/cristiansilva2710/Sistema_Inventario_API.git
